@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UDT: Unified Development ToolKit</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0e;--panel:#161618;--line:#2a2a2e;--accent:#f5a524;--text:#fafaf9;--muted:#a3a3a8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:48px 20px 96px}h1,h2{line-height:1.15}h1{font-size:clamp(2rem,6vw,4rem)}h2{margin-top:48px}
+p,.meta{color:var(--muted)}button,select{font:inherit;padding:9px 13px;color:var(--text);background:var(--panel);border:1px solid var(--line);cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);color:#111}.command{display:flex;margin:28px 0;border:1px solid var(--line);padding:12px;gap:12px}.command code{flex:1;overflow:auto}.command button{background:var(--accent);color:#111}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.item{display:grid;grid-template-columns:28px 1fr auto;gap:8px;padding:14px 0;border-top:1px solid var(--line)}.meta{grid-column:2}.tag{font-size:.8rem;border:1px solid var(--line);padding:1px 7px}
+@media(max-width:560px){.item{grid-template-columns:28px 1fr}.tags{grid-column:2}}
+</style></head><body><main>
+<p style="color:var(--accent);font-weight:700">UDT</p><h1>One install for every skill, plugin and MCP your coding agent needs.</h1>
+<p>Choose components below, copy the command, and UDT installs supported tools from their original sources.</p>
+<div class="command"><code id="command">Loading components…</code><button id="copy">Copy command</button></div>
+<h2>Get UDT</h2><ol><li>Use Node.js 18 or newer.</li><li>Open a terminal in this folder and run <code>npm link</code>.</li><li>Run the command shown above. Review the dry run before installing.</li></ol>
+<h2>Choose components</h2><div class="bar" id="categories"></div><label>Agent <select id="agent"><option value="">detect automatically</option><option>claude-code</option><option>codex</option><option>gemini-cli</option><option>opencode</option><option>cursor</option><option>windsurf</option><option>cline</option><option>antigravity</option><option>kilo</option></select></label>
+<div id="list"></div><p>Components are installed from their original repositories. Some require your own API keys or manual setup; UDT does not collect or store keys.</p>
+<h2>Keep it current</h2><p><code>udt status</code> shows installed components. <code>udt update</code> reruns recorded installs; <code>udt remove --only id</code> removes a component. <code>udt rules</code> adds UI-library research guidance to agent instruction files.</p>
+</main>
+<script>
+let registry=[],category="all";const selected=new Set(),$=s=>document.querySelector(s);
+function command(){let c="udt install "+(selected.size?"--only "+[...selected].join(","):category==="all"?"--all":"--category "+category);if($("#agent").value)c+=" --agent "+$("#agent").value;$("#command").textContent=c}
+function render(){const cats=["all",...new Set(registry.map(x=>x.cat))];$("#categories").innerHTML=cats.map(c=>'<button data-cat="'+c+'" aria-pressed="'+(category===c)+'">'+c+"</button>").join("");$("#list").innerHTML=registry.filter(x=>category==="all"||x.cat===category).map(x=>'<label class="item"><input type="checkbox" data-id="'+x.id+'" '+(selected.has(x.id)?"checked":"")+'><span><b>'+x.name+'</b><span class="meta">'+x.type+" · "+(x.repo||x.src||"")+(x.note?" · "+x.note:"")+"</span></span><span class=tags><span class=tag>"+x.type+"</span></span></label>").join("");command()}
+$("#categories").onclick=e=>{if(e.target.dataset.cat){category=e.target.dataset.cat;render()}};
+$("#list").onchange=e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?selected.add(id):selected.delete(id);command()};
+$("#agent").onchange=command;
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText($("#command").textContent);$("#copy").textContent="Copied"}catch{$("#copy").textContent="Select and copy"}};
+fetch("../registry/components.json").then(r=>{if(!r.ok)throw Error("Registry could not be loaded");return r.json()}).then(data=>{registry=data;render()}).catch(e=>{$("#command").textContent=e.message});
+</script></body></html>
