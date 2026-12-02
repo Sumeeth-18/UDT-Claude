@@ -1,0 +1,23 @@
+[
+{"id":"apple-design-emil","name":"Apple Design (Emil Kowalski)","cat":"design","type":"skill","repo":"emilkowalski/skills","skill":"apple-design","overlap":"apple-design"},
+{"id":"apple-design-dickwu","name":"Apple Design (dickwu)","cat":"design","type":"skill","repo":"dickwu/apple-design-skill","overlap":"apple-design"},
+{"id":"ui-ux-pro-max","name":"UI/UX Pro Max","cat":"design","type":"skill","repo":"nextlevelbuilder/ui-ux-pro-max-skill"},
+{"id":"shadcn","name":"shadcn/ui skill","cat":"design","type":"skill","repo":"shadcn/ui"},
+{"id":"glassyui","name":"GlassyUI","cat":"design","type":"guide","repo":"alexburlis/glassyui","note":"A component registry installed per project, not per agent."},
+{"id":"magic-mcp","name":"21st.dev Magic MCP","cat":"design","type":"guide","repo":"21st-dev/magic-mcp","key":true,"note":"Needs your own 21st.dev API key. Follow the repo's install steps."},
+{"id":"grill-me","name":"Grill Me","cat":"workflow","type":"skill","repo":"mattpocock/skills","skill":"grill-me"},
+{"id":"find-skills","name":"Find Skills","cat":"workflow","type":"skill","repo":"vercel-labs/skills","skill":"find-skills"},
+{"id":"agent-skills","name":"Agent Skills (Addy Osmani)","cat":"workflow","type":"skill","repo":"addyosmani/agent-skills"},
+{"id":"gravitas","name":"Gravitas","cat":"workflow","type":"skill","repo":"udaysharmadev/Skills","skill":"gravitas"},
+{"id":"graphify","name":"Graphify","cat":"workflow","type":"guide","repo":"Graphify-Labs/graphify","note":"Python package graphifyy. Follow the repo's install steps."},
+{"id":"ponytail","name":"Ponytail","cat":"workflow","type":"guide","repo":"DietrichGebert/ponytail","note":"Install steps differ per agent. See the repo."},
+{"id":"security-guidance","name":"Security Guidance (Anthropic)","cat":"security","type":"plugin","only":["claude-code"],"src":"code.claude.com/docs/en/security-guidance","cmd":"claude plugin install security-guidance@claude-plugins-official","note":"Claude Code only."},
+{"id":"cloudflare-security-audit","name":"Cloudflare Security Audit","cat":"security","type":"skill","repo":"cloudflare/security-audit-skill","skill":"security-audit","note":"Audit only code you own or are authorized to test."},
+{"id":"playwright","name":"Playwright MCP","cat":"testing","type":"mcp","repo":"microsoft/playwright-mcp","run":"npx -y @playwright/mcp@latest"},
+{"id":"motion-graphics","name":"Motion Graphics Skills","cat":"motion","type":"skill","repo":"charlie947/motion-graphics-skills"},
+{"id":"lemo-opuscar","name":"Lemo Opuscar","cat":"motion","type":"skill","repo":"lemomo-ai/lemo-opuscar"},
+{"id":"paperclip","name":"Paperclip","cat":"infra","type":"guide","repo":"paperclipai/paperclip","bg":true,"note":"Standalone app that runs a local server."},
+{"id":"omniroute","name":"OmniRoute","cat":"infra","type":"guide","repo":"cheaper-inference/OmniRoute","bg":true,"key":true,"note":"Local gateway. Needs provider accounts or keys."},
+{"id":"freellmapi","name":"freellmapi","cat":"infra","type":"guide","repo":"tashfeenahmed/freellmapi","bg":true,"key":true,"note":"Local proxy. Needs provider keys."},
+{"id":"headroom","name":"Headroom","cat":"infra","type":"guide","repo":"headroomlabs-ai/headroom","bg":true,"note":"Python tool that compresses context through a local proxy."}
+]
