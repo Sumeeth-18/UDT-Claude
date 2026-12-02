@@ -1,0 +1,20 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Registry is valid and the site copy matches
+        run: node -e "const f=require('fs');const r=f.readFileSync('registry/components.json','utf8').trim();const j=JSON.parse(r);if(new Set(j.map(c=>c.id)).size!==j.length||!f.readFileSync('site/index.html','utf8').includes(r))process.exit(1)"
+      - run: node bin/udt.js list
+      - run: node bin/udt.js install --all --agent claude-code,codex,gemini-cli,opencode --dry-run
+      - name: Real install
+        run: node bin/udt.js install --only grill-me,cloudflare-security-audit --agent claude-code --yes
+      - run: node bin/udt.js status
